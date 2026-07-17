@@ -1,0 +1,21 @@
+# Stage 1: Build C# Web API
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build-env
+WORKDIR /app
+
+# Copy csproj and restore
+COPY ../backend/*.csproj ./backend/
+RUN dotnet restore ./backend/CotokaX.Api.csproj
+
+# Copy remaining code and publish
+COPY ../backend/ ./backend/
+WORKDIR /app/backend
+RUN dotnet publish -c Release -o /app/out
+
+# Stage 2: Serve API
+FROM mcr.microsoft.com/dotnet/aspnet:8.0
+WORKDIR /app
+COPY --from=build-env /app/out .
+EXPOSE 5000
+ENV ASPNETCORE_URLS=http://*:5000
+ENV ASPNETCORE_ENVIRONMENT=Production
+ENTRYPOINT ["dotnet", "CotokaX.Api.dll"]

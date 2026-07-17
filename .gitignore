@@ -1,0 +1,24 @@
+# Dependencies
+**/node_modules/
+
+# Build outputs
+**/bin/
+**/obj/
+**/dist/
+
+# SQLite databases & temp files
+**/*.db
+**/*.db-wal
+**/*.db-shm
+
+# OS & IDE configs
+.idea/
+.vscode/
+.vs/
+.DS_Store
+*.suo
+*.user
+
+# Local logs
+*.log
+logs/

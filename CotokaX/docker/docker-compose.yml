@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.backend
+    ports:
+      - "5000:5000"
+    environment:
+      - DatabaseProvider=SQLite
+      - ConnectionStrings__SQLiteConnection=Data Source=cotokax.db
+      - Jwt__Key=CotokaX_Super_Secret_Authentication_Key_2026_SecureKeyLengthRequirements
+      - Jwt__Issuer=CotokaXApi
+      - Jwt__Audience=CotokaXClient
+    volumes:
+      - backend-db:/app/database
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  backend-db:
